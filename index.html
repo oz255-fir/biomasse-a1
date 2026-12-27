@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIOMASSE · A1 — Gespeicherte Sonne. | RE1 Interaktive Lernreise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="progress-rail" id="progress-rail"></div>
+
+  <!-- ── Sticky Glass Navigation (AERIS Top Bar) ── -->
+  <header class="nav" id="main-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 17L12 5l8 12"/>
+          <path d="M8 14l4-5 4 5"/>
+        </svg>
+        <span>BIOMASSE · A1</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#pfade">PFADE</a>
+        <a href="#zahlen">KENNZAHLEN</a>
+        <a href="#kreislauf">KREISLAUF</a>
+        <a href="#nawaro">NAWARO</a>
+        <a href="#chemie">CHEMIE</a>
+        <a href="#rechner">RECHNER</a>
+        <a href="#pruefung">PRÜFUNG</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" data-open-formulas>FORMELN</button>
+        <a href="#pruefung" class="btn btn-primary">QUIZ STARTEN →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CHAPTER 1: Scroll-Scrubbed Cinema Hero & 3-Phase Descent
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="cinema-track" id="cinema-track" aria-label="Interaktive Einführung">
+      <div class="cinema-stage">
+        <img id="scene-canopy" class="cinema-layer" src="assets/hero-canopy.jpg" alt="Nebeliger smaragdgrüner Wald im goldenen Dämmerlicht">
+        <img id="scene-chloroplast" class="cinema-layer" src="assets/descent-chloroplast.jpg" alt="Makroansicht leuchtender Chloroplasten und Photonen">
+        <img id="scene-plant" class="cinema-layer" src="assets/plant-conversion.jpg" alt="Moderne Biomasse-KWK- und Biogasanlage in der Abenddämmerung">
+        <canvas id="photon-canvas"></canvas>
+        <div class="cinema-vignette"></div>
+
+        <!-- Phase 1: Hero + 3D Glassmorphic Studienpass -->
+        <div class="cinema-phase is-active" id="phase-1">
+          <div class="hero-grid">
+            <div>
+              <span class="eyebrow">RE1 THERMISCHE SYSTEME · TEIL A1 · GUB4E</span>
+              <h1 class="hero-headline">
+                Gespeicherte <span class="serif-it">Sonne.</span>
+              </h1>
+              <p class="hero-sub">
+                Alle 74 Vorlesungsfolien von Prof. Dr.-Ing. Timm Heinzel — als visuelles Scroll-Erlebnis mit echten Kennzahlen, Prozessketten, Live-Rechnern und Klausur-Trainer.
+              </p>
+              <div class="hero-ctas">
+                <a href="#pfade" class="btn btn-primary" style="padding:13px 24px; font-size:13px;">Lernreise starten →</a>
+                <a href="#pruefung" class="btn-circle-play">
+                  <span class="circle" aria-hidden="true">▶</span>
+                  <span>Direkt zum Prüfungs-Quiz</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 3D Glassmorphic Studienpass (AERIS Boarding Pass analog) -->
+            <div class="pass-wrap">
+              <div class="study-pass" id="study-pass">
+                <div class="pass-top">
+                  <span>STUDIENPASS · A1</span>
+                  <span>74 FOLIEN · VOLLSTÄNDIG</span>
+                </div>
+                <div class="pass-route">
+                  <span class="pass-code">CO₂</span>
+                  <div class="pass-arrow">
+                    <span class="line"></span>
+                    <span>h·ν</span>
+                    <span class="line"></span>
+                  </div>
+                  <span class="pass-code" style="color:var(--gold);">C₆H₁₂O₆</span>
+                </div>
+                <div class="pass-formula">6 CO₂ + 6 H₂O + Licht → C₆H₁₂O₆ + 6 O₂</div>
+                <div class="pass-meta-grid">
+                  <div>
+                    <div class="pass-meta-label">Wärme-Anteil 2019</div>
+                    <div class="pass-meta-val emerald">86,1 % (152 TWh)</div>
+                  </div>
+                  <div>
+                    <div class="pass-meta-label">CO₂-Faktor (Scheitholz)</div>
+                    <div class="pass-meta-val gold">13,8 g/kWh</div>
+                  </div>
+                  <div>
+                    <div class="pass-meta-label">Potenzial DE 2050</div>
+                    <div class="pass-meta-val">23 % (1.673 PJ)</div>
+                  </div>
+                  <div>
+                    <div class="pass-meta-label">Solar-η (KUP Bsp.)</div>
+                    <div class="pass-meta-val">0,45 % global</div>
+                  </div>
+                </div>
+                <div class="pass-barcode">
+                  <svg class="barcode-bars" viewBox="0 0 220 32" preserveAspectRatio="none" aria-hidden="true">
+                    <rect x="0" y="0" width="3" height="32" fill="#F2F7F4"/>
+                    <rect x="6" y="0" width="2" height="32" fill="#34D399"/>
+                    <rect x="11" y="0" width="5" height="32" fill="#F2F7F4"/>
+                    <rect x="20" y="0" width="2" height="32" fill="#F2F7F4"/>
+                    <rect x="25" y="0" width="4" height="32" fill="#FDE68A"/>
+                    <rect x="33" y="0" width="2" height="32" fill="#F2F7F4"/>
+                    <rect x="38" y="0" width="6" height="32" fill="#F2F7F4"/>
+                    <rect x="48" y="0" width="2" height="32" fill="#34D399"/>
+                    <rect x="54" y="0" width="3" height="32" fill="#F2F7F4"/>
+                    <rect x="61" y="0" width="5" height="32" fill="#F2F7F4"/>
+                    <rect x="70" y="0" width="2" height="32" fill="#F2F7F4"/>
+                    <rect x="75" y="0" width="4" height="32" fill="#F2F7F4"/>
+                    <rect x="83" y="0" width="2" height="32" fill="#FDE68A"/>
+                    <rect x="89" y="0" width="6" height="32" fill="#F2F7F4"/>
+                    <rect x="99" y="0" width="2" height="32" fill="#F2F7F4"/>
+                    <rect x="104" y="0" width="4" height="32" fill="#34D399"/>
+                    <rect x="112" y="0" width="2" height="32" fill="#F2F7F4"/>
+                    <rect x="118" y="0" width="5" height="32" fill="#F2F7F4"/>
+                    <rect x="127" y="0" width="3" height="32" fill="#F2F7F4"/>
+                    <rect x="134" y="0" width="2" height="32" fill="#FDE68A"/>
+                    <rect x="140" y="0" width="6" height="32" fill="#F2F7F4"/>
+                    <rect x="150" y="0" width="2" height="32" fill="#F2F7F4"/>
+                    <rect x="155" y="0" width="4" height="32" fill="#34D399"/>
+                    <rect x="163" y="0" width="2" height="32" fill="#F2F7F4"/>
+                    <rect x="169" y="0" width="5" height="32" fill="#F2F7F4"/>
+                    <rect x="178" y="0" width="2" height="32" fill="#F2F7F4"/>
+                    <rect x="184" y="0" width="4" height="32" fill="#FDE68A"/>
+                    <rect x="192" y="0" width="3" height="32" fill="#F2F7F4"/>
+                    <rect x="199" y="0" width="6" height="32" fill="#F2F7F4"/>
+                    <rect x="209" y="0" width="2" height="32" fill="#34D399"/>
+                    <rect x="214" y="0" width="5" height="32" fill="#F2F7F4"/>
+                  </svg>
+                  <span class="mono" style="font-size:10px; color:var(--text-dim); letter-spacing:0.12em;">RE1-A1-2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 2: Chloroplast Scroll Moment -->
+        <div class="cinema-phase cinema-phase-center" id="phase-2">
+          <span class="eyebrow">PHASE 02 · PHOTOSYNTHESE &amp; ENERGIEDICHTE</span>
+          <h2>86,1 % der grünen Wärme. <span class="serif-it">Null</span> fossiles CO₂.</h2>
+          <p>
+            Jedes Blatt wirkt als chemischer Solarspeicher: Im PAR-Bereich zwischen 400 und 700 nm binden Chloroplasten mit 8–10 Photonen pro Mol CO₂ Sonnenenergie in Kohlenstoffbindungen.
+          </p>
+          <div class="phase-chips">
+            <span class="chip">ΔG = 480 kJ/mol CO₂</span>
+            <span class="chip amber">2.880 kJ/mol Glukose</span>
+            <span class="chip">PAR 400–700 nm</span>
+          </div>
+        </div>
+
+        <!-- Phase 3: Plant Conversion Scroll Moment -->
+        <div class="cinema-phase cinema-phase-center" id="phase-3">
+          <span class="eyebrow">PHASE 03 · VOM ROHSTOFF ZUR ANLAGE</span>
+          <h2>Vier Wege. <span class="serif-it">Eine</span> chemische Batterie.</h2>
+          <p>
+            Ob direkte Verbrennung, Vergasung &amp; Pyrolyse, Pflanzenöl-Umesterung oder anaerobe Biogas-Fermentation — Biomasse liefert speicherbare, grundlastfähige Energie für Strom, Wärme und Mobilität.
+          </p>
+          <div class="phase-chips">
+            <span class="chip">50,4 TWh Strom (2019)</span>
+            <span class="chip amber">1.673 PJ Potenzial 2050</span>
+            <span class="chip">Kaskadennutzung zuerst</span>
+          </div>
+        </div>
+
+        <!-- Bottom HUD Telemetry Bar -->
+        <div class="cinema-hud">
+          <div class="hud-scroll-cue">
+            <span class="hud-scroll-line"></span>
+            <span>Scrollen zum Eintauchen</span>
+          </div>
+          <div class="hud-telemetry">
+            <span>ZONE: <b id="hud-stage">WALD · CO₂-SENKE</b></span>
+            <span>TIEFE: <b id="hud-depth">0 %</b></span>
+            <span id="hud-eta" style="color:var(--gold); font-weight:600;">CO₂ 13,8 G/KWH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CHAPTER 2: Mechanical Split-Flap Konversionspfade Board (AERIS Departures)
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="pfade">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">KONVERSIONSPFADE · FOLIEN 40–48</span>
+            <h2 class="section-title">Vier Wege, <span class="serif-it">von Sonne bis Energie.</span></h2>
+          </div>
+          <p class="section-sub">
+            Klicke auf eine Zeile der Anzeigetafel, um die komplette Prozesskette von den Quellen über die Bereitstellung bis zu den Arbeitsmaschinen und Leistungsbereichen aufzuklappen.
+          </p>
+        </div>
+
+        <div class="splitflap-board" id="splitflap-board"></div>
+        <div class="pathway-detail" id="pathway-detail"></div>
+
+        <div class="plant-banner">
+          <img src="assets/plant-conversion.jpg" alt="Biomasse-Heizkraftwerk und Biogas-Fermenter bei Sonnenuntergang">
+          <div class="plant-banner-overlay">
+            <span class="eyebrow">PRAXIS · GRUNDLAST &amp; KWK</span>
+            <h3 style="font-size:clamp(1.4rem, 2.8vw, 2.1rem); margin-top:10px; max-width:560px;">
+              Regelbare Bioenergie gleicht Wind- und Solarflauten aus.
+            </h3>
+            <p style="color:#C7D6CE; max-width:520px; font-size:0.9rem; margin-top:8px;">
+              In Woche 39/2023 (Folie 12) lief Biomasse als verlässlicher Grundlast-Sockel in der deutschen Nettostromerzeugung — speicherbar als Holz, Pellet, Biogas oder Pflanzenöl.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CHAPTER 3: "Warum Biomasse." — 5 Ticket-Notched KPI Cards (AERIS 8:34)
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="zahlen">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">DIE ECKWERTE · FOLIEN 9–69</span>
+            <h2 class="section-title">Warum <span class="serif-it">Biomasse.</span></h2>
+          </div>
+          <p class="section-sub">
+            Fünf prüfungsrelevante Zahlen aus den Vorlesungsfolien, die das gesamte System sofort einordnen.
+          </p>
+        </div>
+        <div class="ticket-grid" id="ticket-grid"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CHAPTER 4: CO₂-Bilanz, Kohlenstoffkreislauf & DE-Statistik-Cockpit
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="kreislauf">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">KLIMA &amp; STATISTIK · FOLIEN 9–23, 52–58</span>
+            <h2 class="section-title">Kreislauf statt <span class="serif-it">Einbahnstraße.</span></h2>
+          </div>
+          <p class="section-sub">
+            Vergleiche die CO₂-Faktoren 2024, teste die drei Kohlenstoff-Szenarien und sieh dir an, in welchem Alter ein Wald am meisten CO₂ bindet.
+          </p>
+        </div>
+
+        <!-- CO2 Comparison + Savings Calc -->
+        <div class="grid-12" style="margin-bottom:24px;">
+          <div class="panel">
+            <h3 style="font-size:1.25rem; margin-bottom:4px;">CO₂-Emissionsfaktoren Wärmebereitstellung 2024</h3>
+            <p class="source-note" style="margin:0 0 18px;">g CO₂-Äq/kWh primärenergiebezogen · Folie 9 (UBA 2025 / FNR 2026)</p>
+            <div id="co2-chart"></div>
+          </div>
+
+          <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="eyebrow">LIVE-RECHNER</span>
+              <h3 style="font-size:1.25rem; margin:8px 0 14px;">Haushalts-CO₂-Einsparung</h3>
+              <div class="slider-group">
+                <div class="slider-head">
+                  <span>Jährlicher Wärmebedarf</span>
+                  <strong id="heat-demand-val">20.000 kWh/a</strong>
+                </div>
+                <input type="range" id="heat-demand" min="5000" max="50000" step="1000" value="20000">
+              </div>
+              <div class="slider-group">
+                <div class="slider-head"><span>Vergleichs-Biomasseanlage</span></div>
+                <select id="co2-compare-select" style="width:100%; padding:10px 14px; border-radius:10px; background:#070C0A; border:1px solid var(--border); color:var(--text); font-family:var(--font-sans);">
+                  <option value="13.8">Scheitholz-Heizkessel (13,8 g/kWh)</option>
+                  <option value="14.0">Pellet-Ofen (14,0 g/kWh)</option>
+                  <option value="17.4">Pellet-Heizkessel (17,4 g/kWh)</option>
+                  <option value="22.6">Holzhackschnitzel-Heizwerk (22,6 g/kWh)</option>
+                  <option value="25.1">Scheitholz-Ofen (25,1 g/kWh)</option>
+                </select>
+              </div>
+              <div class="kpi-mini-grid">
+                <div class="kpi-mini">
+                  <div class="lbl">Gespart ggü. Erdgas</div>
+                  <div class="num emerald" id="save-gas">4,57 t CO₂/a</div>
+                </div>
+                <div class="kpi-mini">
+                  <div class="lbl">Gespart ggü. Heizöl</div>
+                  <div class="num gold" id="save-oil">5,98 t CO₂/a</div>
+                </div>
+              </div>
+            </div>
+            <p class="source-note">** Wärmepumpen (143,7 / 145,6 g/kWh) &amp; Fernwärme (317,4 g/kWh) hängen vom Strom-/Brennstoffmix ab.</p>
+          </div>
+        </div>
+
+        <!-- Carbon Cycle SVG + Forest Age Slider -->
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="panel">
+            <h3 style="font-size:1.2rem; margin-bottom:12px;">Globaler Kohlenstoffkreislauf (Pg = 10¹⁵ g)</h3>
+            <div class="tabs" style="margin-bottom:12px;">
+              <button type="button" class="tab-btn active" data-carbon-mode="biomasse">Verbrennung</button>
+              <button type="button" class="tab-btn" data-carbon-mode="verrottung">Verrottung (+ CH₄!)</button>
+              <button type="button" class="tab-btn" data-carbon-mode="fossil">Fossil (+5 Pg/a)</button>
+            </div>
+            <div class="carbon-svg-box">
+              <svg viewBox="0 0 720 340" role="img" aria-label="Kohlenstoffkreislauf der Erde nach Folie 22">
+                <defs>
+                  <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#0369A1" stop-opacity="0.1"/>
+                  </linearGradient>
+                  <marker id="arrE" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+                  </marker>
+                </defs>
+                <!-- Land & Ocean bands -->
+                <rect x="0" y="185" width="250" height="155" fill="#10B981" fill-opacity="0.08" rx="8"/>
+                <rect x="260" y="205" width="230" height="135" fill="url(#oceanGrad)" rx="8"/>
+                <rect x="500" y="185" width="220" height="155" fill="#F59E0B" fill-opacity="0.06" rx="8"/>
+
+                <!-- Atmosphere box -->
+                <rect x="220" y="18" width="280" height="58" rx="14" fill="#0D1714" stroke="#34D399" stroke-opacity="0.55"/>
+                <text x="360" y="42" text-anchor="middle" fill="#9CB0A6" font-size="11" font-family="monospace">ATMOSPHÄRE</text>
+                <text x="360" y="63" text-anchor="middle" fill="#FDE68A" font-size="16" font-weight="700" font-family="monospace">702 Pg C</text>
+
+                <!-- Flows -->
+                <g id="flow-bio" style="transition:opacity 0.3s ease;">
+                  <path d="M220 50 Q120 75 118 145" fill="none" stroke="#34D399" stroke-width="2.5" marker-end="url(#arrE)"/>
+                  <text x="86" y="96" fill="#34D399" font-size="10" font-family="monospace">Assimilation 55</text>
+                  <path d="M160 145 Q175 95 255 76" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-dasharray="4 3"/>
+                  <text x="176" y="122" fill="#6EE7B7" font-size="10" font-family="monospace">Atmung 55</text>
+                </g>
+
+                <g id="flow-methane" style="transition:opacity 0.3s ease; opacity:0.2;">
+                  <path d="M125 268 Q40 165 215 58" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 4"/>
+                  <text x="20" y="160" fill="#F59E0B" font-size="11" font-weight="700" font-family="monospace">CO₂ + CH₄!</text>
+                  <text x="20" y="176" fill="#FDE68A" font-size="9" font-family="monospace">Feuer/Rotte 3</text>
+                </g>
+
+                <g id="flow-fossil" style="transition:opacity 0.3s ease; opacity:0.25;">
+                  <path d="M610 250 Q610 100 500 54" fill="none" stroke="#EF4444" stroke-width="3.2"/>
+                  <text x="530" y="118" fill="#EF4444" font-size="11" font-weight="700" font-family="monospace">+5 Pg/a netto</text>
+                  <text x="530" y="134" fill="#FCA5A5" font-size="9" font-family="monospace">Verbrennung fossil</text>
+                </g>
+
+                <!-- Ocean balanced arrows -->
+                <path d="M342 78 L342 200" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+                <path d="M378 200 L378 78" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+                <text x="360" y="152" text-anchor="middle" fill="#7DD3FC" font-size="10" font-family="monospace">75 / 75 Pg/a</text>
+
+                <!-- Reservoir boxes -->
+                <rect x="42" y="150" width="166" height="50" rx="10" fill="#0B1612" stroke="#10B981" stroke-opacity="0.5"/>
+                <text x="125" y="171" text-anchor="middle" fill="#9CB0A6" font-size="10" font-family="monospace">PFLANZENDECKE</text>
+                <text x="125" y="189" text-anchor="middle" fill="#F2F7F4" font-size="13" font-weight="700" font-family="monospace">830 Pg</text>
+
+                <rect x="42" y="255" width="166" height="50" rx="10" fill="#0B1612" stroke="#059669" stroke-opacity="0.45"/>
+                <text x="125" y="276" text-anchor="middle" fill="#9CB0A6" font-size="10" font-family="monospace">TOTE BIOMASSE</text>
+                <text x="125" y="294" text-anchor="middle" fill="#F2F7F4" font-size="13" font-weight="700" font-family="monospace">1.200 Pg</text>
+
+                <rect x="285" y="216" width="180" height="44" rx="10" fill="#07131A" stroke="#38BDF8" stroke-opacity="0.45"/>
+                <text x="375" y="234" text-anchor="middle" fill="#7DD3FC" font-size="9" font-family="monospace">MEER (MARINE BM: 2 Pg)</text>
+                <text x="375" y="251" text-anchor="middle" fill="#F2F7F4" font-size="13" font-weight="700" font-family="monospace">40.000 Pg</text>
+
+                <rect x="285" y="272" width="180" height="44" rx="10" fill="#0D1114" stroke="#64748B" stroke-opacity="0.5"/>
+                <text x="375" y="290" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="monospace">SEDIMENT (GRÖSSTES RES.)</text>
+                <text x="375" y="307" text-anchor="middle" fill="#F2F7F4" font-size="12" font-weight="700" font-family="monospace">~20.000.000 Pg</text>
+
+                <rect x="526" y="250" width="168" height="54" rx="10" fill="#1A1109" stroke="#F59E0B" stroke-opacity="0.55"/>
+                <text x="610" y="272" text-anchor="middle" fill="#FCD34D" font-size="10" font-family="monospace">FOSSILE BRENNSTOFFE</text>
+                <text x="610" y="292" text-anchor="middle" fill="#FDE68A" font-size="13" font-weight="700" font-family="monospace">11.000 Pg</text>
+              </svg>
+            </div>
+            <div class="carbon-mode-card" id="carbon-mode-card"></div>
+          </div>
+
+          <div class="panel">
+            <span class="eyebrow">FOLIEN 23 &amp; 57</span>
+            <h3 style="font-size:1.2rem; margin:8px 0 6px;">CO₂-Einbindung nach Baumalter</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted);">
+              Ziehe den Regler durch die Lebensphasen eines Waldes (0–180 Jahre): Die höchste CO₂-Bindungsrate liegt zwischen <strong>21 und 60 Jahren</strong>.
+            </p>
+            <div class="age-chart" id="forest-age-chart"></div>
+            <div class="slider-group" style="margin-bottom:14px;">
+              <input type="range" id="forest-age-slider" class="amber-slider" min="5" max="175" step="1" value="42">
+            </div>
+            <div class="carbon-mode-card" id="forest-age-out" style="margin-top:0;"></div>
+          </div>
+        </div>
+
+        <!-- 7-Tab Germany Statistics Cockpit -->
+        <div class="panel">
+          <div class="tabs" id="stats-tabs"></div>
+          <div id="stats-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CHAPTER 5: NaWaRo, Kaskade, Papier-Chemie, TASi & Raps 1–50 ha Simulator
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="nawaro">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">ROHSTOFFE &amp; KASKADE · FOLIEN 25–38, 50</span>
+            <h2 class="section-title">Erst Nahrung, dann Stoff, <span class="serif-it">dann Energie.</span></h2>
+          </div>
+          <p class="section-sub">
+            Nachwachsende Rohstoffe (NaWaRo) werden kaskadiert genutzt — vom Teller über Bauholz und Papier bis zur thermischen Verwertung von Rest- und Altholz.
+          </p>
+        </div>
+
+        <div class="grid-3" id="nawaro-grid" style="margin-bottom:24px;"></div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="panel">
+            <span class="eyebrow">FOLIE 32 · PAPIERPRODUKTION</span>
+            <h3 style="font-size:1.2rem; margin:8px 0 12px;">Sulfat-/Kraftverfahren vs. Holzschliff</h3>
+            <div class="tabs">
+              <button type="button" class="tab-btn active" data-paper="kraft">Kraftverfahren (Schwarzlauge)</button>
+              <button type="button" class="tab-btn" data-paper="schliff">Holzschliff (mechanisch)</button>
+            </div>
+            <div id="paper-out" class="carbon-mode-card" style="margin-top:0;"></div>
+          </div>
+
+          <div class="panel">
+            <span class="eyebrow">FOLIE 38 · DEPONIEVERORDNUNG</span>
+            <h3 style="font-size:1.2rem; margin:8px 0 14px;">TASi seit 2005 — Organik-Grenzwerte</h3>
+            <div class="kpi-mini-grid" style="margin-top:0;">
+              <div class="kpi-mini" style="border-color:rgba(52,211,153,0.35);">
+                <div class="lbl">Deponieklasse DK I</div>
+                <div class="num emerald">≤ 3 %</div>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Glühverlust · TOC ≤ 1 Masse-%</p>
+              </div>
+              <div class="kpi-mini" style="border-color:rgba(245,158,11,0.35);">
+                <div class="lbl">Deponieklasse DK II</div>
+                <div class="num gold">≤ 5 %</div>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Glühverlust · TOC ≤ 3 Masse-%</p>
+              </div>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-top:14px;">
+              Ziel: Minimierung organischer Abfälle auf Deponien → weniger unkontrolliertes Methan-Deponiegas (nur noch 0,6 % des Biomasse-Stroms) und mehr energetische Verwertung.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+            <div>
+              <span class="eyebrow">FOLIE 50 · TFZ STRAUBING</span>
+              <h3 style="font-size:1.3rem; margin-top:6px;">Ganzheitliche Raps-Nutzung simulieren</h3>
+            </div>
+            <strong class="mono" id="raps-ha-val" style="color:var(--gold); font-size:1rem;">1 ha (3,8 t Korn)</strong>
+          </div>
+          <div style="margin-top:14px;">
+            <input type="range" id="raps-ha-slider" class="amber-slider" min="1" max="50" step="1" value="1">
+          </div>
+          <div class="raps-grid" id="raps-outputs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CHAPTER 6: "THE SCIENCE" Telemetry Window + Spektrum + Makromoleküle
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="chemie">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">THE SCIENCE · FOLIEN 60–67</span>
+            <h2 class="section-title">Chemie des <span class="serif-it">Blattes.</span></h2>
+          </div>
+          <p class="section-sub">
+            Wie Pflanzen Lichtenergie in chemische Bindungen umwandeln, welche Wellenlängen genutzt werden und warum Öle doppelt so viel Energie wie Holz liefern.
+          </p>
+        </div>
+
+        <!-- AERIS-style Telemetry Window -->
+        <div class="telemetry-window">
+          <div class="tw-chrome">
+            <div class="tw-dots"><span></span><span></span><span></span></div>
+            <span>photosynthese.bio / chloroplast / live-telemetry</span>
+            <span>FOLIE 61 · IER ELTROP</span>
+          </div>
+          <div class="tw-body">
+            <img src="assets/descent-chloroplast.jpg" alt="Chloroplast mit leuchtenden Photonen">
+            <div class="tw-overlay">
+              <div class="tw-eq-box">
+                <span class="mono" style="font-size:10px; color:var(--emerald-bright); letter-spacing:0.14em;">ERWEITERTE SUMMENREAKTION</span>
+                <div class="tw-eq">6 CO₂ + 12 H₂O (+ dN) + h·ν → C₆H₁₂O₆ + 6 H₂O + 6 O₂</div>
+                <p style="font-size:0.82rem; color:#C7D6CE;">
+                  Umwandlung von Lichtenergie in chemische Energie (Assimilation). Zur Bindung von 1 Mol CO₂ sind 8–10 Photonen erforderlich.
+                </p>
+              </div>
+              <div class="tw-badges">
+                <div class="tw-badge"><div class="k">Freie Enthalpie / CO₂</div><div class="v">480 kJ/mol</div></div>
+                <div class="tw-badge"><div class="k">Freie Enthalpie / Glukose</div><div class="v gold">2.880 kJ/mol</div></div>
+                <div class="tw-badge"><div class="k">Photonenbedarf</div><div class="v">8–10 / mol CO₂</div></div>
+                <div class="tw-badge"><div class="k">Wassergehalt frisch</div><div class="v gold">80–99 %</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <!-- Wavelength Spectrum Canvas -->
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h3 style="font-size:1.18rem;">Strahlungsspektrum: A + R + T = 1</h3>
+              <span class="chip">Folie 64</span>
+            </div>
+            <canvas id="spectrum-canvas" class="spectrum-canvas"></canvas>
+            <div style="margin-top:12px;">
+              <input type="range" id="wavelength-slider" min="360" max="1480" step="10" value="550">
+            </div>
+            <p id="wavelength-readout" class="mono" style="font-size:0.8rem; margin-top:10px;"></p>
+            <p class="source-note">Reflexionskoeffizient ρ = 0,1–0,4 · Lichtkompensationspunkt (Netto = 0): 4–12 W/m²</p>
+          </div>
+
+          <!-- C3 vs C4 + Elements -->
+          <div class="panel" style="display:flex; flex-direction:column; gap:20px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="font-size:1.18rem;">C4 vs. C3 Pflanzen (Folie 65)</h3>
+                <span class="chip amber">WASSER &amp; TEMPERATUR</span>
+              </div>
+              <div class="kpi-mini-grid" style="margin-top:0;">
+                <div class="kpi-mini" style="border-color:rgba(253,230,138,0.3);">
+                  <div class="lbl">C4 (Mais, Miscanthus)</div>
+                  <div class="num gold">220–350 l/kg</div>
+                  <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">T-Optimum ≈ 30 °C · sehr effizient</p>
+                </div>
+                <div class="kpi-mini">
+                  <div class="lbl">C3 (Getreide / Weiden)</div>
+                  <div class="num emerald">500–800 l/kg</div>
+                  <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Getreide 500–650 · Weiden ~800 l/kg · T ≈ 20 °C</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h4 style="font-size:0.98rem; margin-bottom:4px;">Elementaranalyse Trockenmasse (wf = wasserfrei, Folie 60)</h4>
+              <div id="elements-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Macromolecules + Heating Values -->
+        <div class="grid-2">
+          <div class="panel">
+            <h3 style="font-size:1.18rem; margin-bottom:12px;">Makromoleküle nach Biomasse (Folie 67)</h3>
+            <div class="tabs" id="macro-tabs"></div>
+            <div id="macro-body"></div>
+          </div>
+          <div class="panel">
+            <h3 style="font-size:1.18rem; margin-bottom:4px;">Heizwerte organischer Verbindungen (Folie 66)</h3>
+            <p class="source-note" style="margin:0 0 16px;">MJ/kg Trockenmasse · Fette &amp; Öle übertreffen Zucker um das 2,5-Fache</p>
+            <div id="heating-values-chart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CHAPTER 7: Solarer Nutzungsgrad-Rechner & Wald-Stoffbilanzen
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="rechner">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">KLAUSUR-RECHNEN · FOLIEN 68–74</span>
+            <h2 class="section-title">Rechnen wie in der <span class="serif-it">Klausur.</span></h2>
+          </div>
+          <p class="section-sub">
+            Alle 11 FNR-Ertragspresets mit Live-Herleitung des solaren Nutzungsgrads η, beide Wald-Stoffbilanzen und der berüchtigte Einheiten-Hinweis.
+          </p>
+        </div>
+
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="tabs" id="crop-presets"></div>
+          <p id="preset-note" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:18px;"></p>
+
+          <div class="grid-12">
+            <div>
+              <div class="slider-group">
+                <div class="slider-head"><span>Trockenmasseertrag TME</span><strong id="val-tme">12,0 t/(ha·a)</strong></div>
+                <input type="range" id="calc-tme" min="1" max="30" step="0.5" value="12">
+              </div>
+              <div class="slider-group">
+                <div class="slider-head"><span>Heizwert Hᵢ</span><strong id="val-hi">15,0 MJ/kg</strong></div>
+                <input type="range" id="calc-hi" min="10" max="24" step="0.1" value="15">
+              </div>
+              <div class="slider-group">
+                <div class="slider-head"><span>Globalstrahlung G</span><strong id="val-g">1.100 kWh/(m²·a)</strong></div>
+                <input type="range" id="calc-g" min="800" max="1400" step="20" value="1100">
+              </div>
+            </div>
+
+            <div>
+              <div class="kpi-mini-grid" style="margin-top:0;">
+                <div class="kpi-mini"><div class="lbl">Energie pro m²</div><div class="num emerald" id="out-energy-mj">18,0 MJ/(m²·a)</div></div>
+                <div class="kpi-mini"><div class="lbl">Solarer Nutzungsgrad η</div><div class="num gold" id="out-eta">0,45 %</div></div>
+                <div class="kpi-mini"><div class="lbl">Energieertrag (MWh)</div><div class="num" id="out-energy-mwh">50,0 MWh/(ha·a)</div></div>
+                <div class="kpi-mini"><div class="lbl">Energieertrag (GJ)</div><div class="num" id="out-energy-gj">180 GJ/(ha·a)</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-derivation" id="calc-steps"></div>
+
+          <div class="exam-alert">
+            <span style="font-size:1.3rem;">⚠️</span>
+            <div>
+              <strong>Klausur-Hinweis (Druckfehler auf Folien 72 &amp; 74):</strong> Dort steht abgedruckt <code>1 GJ = 3,6 MWh</code>. Physikalisch korrekt (und von den Diagrammen auch tatsächlich verwendet!) ist jedoch <strong>1 MWh = 3,6 GJ</strong> (bzw. <strong>1 GJ = 0,2778 MWh</strong>). Merke: 1 MWh = 1.000 kWh = 1.000 × 3,6 MJ = 3.600 MJ = 3,6 GJ!
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <h3 style="font-size:1.18rem;">Wald-Stoffbilanzen (Wasserfall)</h3>
+              <div class="tabs" style="margin-bottom:0;">
+                <button type="button" class="tab-btn active" data-wf="laub">Laubwald (Folie 70)</button>
+                <button type="button" class="tab-btn" data-wf="eiche">Eichenwald (Folie 71)</button>
+              </div>
+            </div>
+            <div id="waterfall-box"></div>
+          </div>
+
+          <div class="panel">
+            <h3 style="font-size:1.18rem; margin-bottom:6px;">Bandbreiten Korn &amp; Stroh (Folie 73)</h3>
+            <p class="source-note" style="margin:0 0 14px;">Erträge in t/(ha·a) — starke Streuung je nach Standort &amp; Bewirtschaftung</p>
+            <div class="data-table-wrap">
+              <table class="bio-table">
+                <thead>
+                  <tr>
+                    <th>Getreide</th>
+                    <th>Korn ger.</th>
+                    <th>Korn mit.</th>
+                    <th>Korn hoch</th>
+                    <th>Verh.</th>
+                    <th>Stroh ger.</th>
+                    <th>Stroh mit.</th>
+                    <th>Stroh hoch</th>
+                  </tr>
+                </thead>
+                <tbody id="grain-straw-tbody"></tbody>
+              </table>
+            </div>
+            <p class="source-note" style="margin-top:12px;">
+              Photosynthese-Wirkungsgrad (PAR): max. 3 % (Mais) bis 6 % (Hirse) · Bestand: ~2 % Regenwald, ~1 % Europa, &lt; 1 % gesamt (Folie 68).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CHAPTER 8: Prüfungs-Trainer (18 Quizfragen + 20 3D-Flip Lernkarten)
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="section" id="pruefung">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">PRÜFUNGSTRAINER · LOCALSTORAGE-SPEICHER</span>
+            <h2 class="section-title">Bereit für die <span class="serif-it">Klausur?</span></h2>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="chip amber" id="quiz-score-chip">BEST: 0/18</span>
+            <span class="chip" id="fc-mastered-chip">GEWUSST: 0/20</span>
+            <button type="button" class="btn" data-open-formulas>Formel-Spickzettel</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Interactive Quiz -->
+          <div class="panel" id="quiz-box"></div>
+
+          <!-- 3D Flip Flashcards -->
+          <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="eyebrow" id="fc-cat">LERNKARTE 1/20</span>
+                <span class="mono" style="font-size:10px; color:var(--text-dim);">KLICKEN ZUM UMDREHEN</span>
+              </div>
+              <div class="flash-scene">
+                <div class="flash-card" id="flash-card" role="button" tabindex="0" aria-label="Lernkarte umdrehen">
+                  <div class="flash-face flash-front">
+                    <span class="mono" style="font-size:10px; color:var(--emerald-bright); letter-spacing:0.16em;">FRAGE / BEGRIFF</span>
+                    <div class="flash-q" id="fc-front"></div>
+                    <span class="mono" style="font-size:10px; color:var(--text-dim);">Tippen für Antwort ↻</span>
+                  </div>
+                  <div class="flash-face flash-back">
+                    <span class="mono" style="font-size:10px; color:var(--gold); letter-spacing:0.16em;">ANTWORT / KLAUSURFAKT</span>
+                    <div class="flash-a" id="fc-back"></div>
+                    <span class="mono" style="font-size:10px; color:var(--text-dim);">Tippen für Vorderseite ↻</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn" id="fc-prev">← Zurück</button>
+                <button type="button" class="btn" id="fc-next">Weiter →</button>
+              </div>
+              <span class="mono" id="fc-count" style="font-size:11px; color:var(--text-dim);">1 / 20</span>
+              <button type="button" class="btn btn-primary" id="fc-mark-known">Als gewusst markieren</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Editorial Closing Quote over forest-harvest.jpg (AERIS 8:51 analog) ── -->
+    <section class="closing-section">
+      <div class="container reveal">
+        <div class="closing-grid">
+          <div class="closing-photo">
+            <img src="assets/forest-harvest.jpg" alt="Gestapeltes Eichen- und Buchen-Scheitholz neben goldenen Holzpellets im Abendlicht">
+          </div>
+          <div>
+            <div class="quote-mark">“</div>
+            <p class="closing-quote">
+              Wer Biomasse versteht, sieht in jedem Wald und jedem Halm keinen Brennstoff — sondern gespeicherte Sonne im geschlossenen Kohlenstoffkreislauf.
+            </p>
+            <div class="closing-attr">
+              RE1 Thermische Systeme · Teil A1 · 74 Folien<br>
+              Prof. Dr.-Ing. Timm Heinzel · Fakultät Gebäude–Energie–Umwelt
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="mono" style="font-size:11px;">BIOMASSE · A1 · LOKALE INTERAKTIVE LERNPLATTFORM</span>
+      <span>Quellen: RE1-Biomasse-TeilA1.pdf · FNR · UBA (2025) · IER Eltrop · IFK · Kaltschmitt et al. (2009) · TFZ Straubing</span>
+    </div>
+  </footer>
+
+  <!-- ── Formel-Spickzettel Modal ── -->
+  <div class="modal-backdrop" id="formula-modal" role="dialog" aria-modal="true" aria-labelledby="formula-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">SCHNELLZUGRIFF</span>
+          <h3 id="formula-modal-title" style="font-size:1.5rem; margin-top:6px;">Formel- &amp; Zahlen-Spickzettel</h3>
+        </div>
+        <button type="button" class="btn" id="close-formula-modal">Schließen ✕</button>
+      </div>
+      <div id="formula-modal-list"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/scroll-cinema.js"></script>
+  <script src="js/interactive.js"></script>
+</body>
+</html>
